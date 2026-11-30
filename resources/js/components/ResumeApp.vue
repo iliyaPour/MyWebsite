@@ -377,12 +377,28 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
                   {{ skill.name }}
                 </span>
-                <span class="font-black font-mono text-base text-orange-400">{{ skill.level }}%</span>
+                <span 
+                  class="px-3 py-1 rounded-xl text-xs font-black transition-all border shadow-sm"
+                  :class="{
+                    'bg-orange-500/15 border-orange-500/40 text-orange-400 shadow-orange-500/10': skill.level === 'حرفه‌ای',
+                    'bg-amber-500/15 border-amber-500/40 text-amber-300 shadow-amber-500/10': skill.level === 'مسلط',
+                    'bg-cyan-500/15 border-cyan-500/40 text-cyan-300 shadow-cyan-500/10': skill.level === 'متوسط',
+                    'bg-slate-700/50 border-slate-600/50 text-slate-300': skill.level === 'مبتدی'
+                  }"
+                >
+                  {{ skill.level }}
+                </span>
               </div>
-              <div class="w-full h-3.5 rounded-full bg-slate-800 overflow-hidden p-0.5 border border-slate-700/60">
+              <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden p-0.5 border border-slate-700/60">
                 <div 
-                  class="h-full rounded-full transition-all duration-1000 ease-out group-hover:brightness-110 shadow-sm bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500"
-                  :style="{ width: skill.level + '%' }"
+                  class="h-full rounded-full transition-all duration-1000 ease-out group-hover:brightness-110 shadow-sm"
+                  :class="{
+                    'bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500': skill.level === 'حرفه‌ای',
+                    'bg-gradient-to-r from-amber-500 to-orange-400': skill.level === 'مسلط',
+                    'bg-gradient-to-r from-cyan-400 to-blue-500': skill.level === 'متوسط',
+                    'bg-slate-500': skill.level === 'مبتدی'
+                  }"
+                  :style="{ width: skill.percent + '%' }"
                 ></div>
               </div>
             </div>
@@ -1075,16 +1091,16 @@ const navLinks = [
   { name: { fa: 'تماس با من', en: 'Contact' }, href: '#contact' },
 ];
 
-// Skills matching exact user's resume
+// Skills matching exact user's resume with qualitative levels
 const skillsList = [
-  { name: 'HTML / CSS', level: 95 },
-  { name: 'JavaScript (ES6+)', level: 90 },
-  { name: 'Bootstrap / Tailwind', level: 90 },
-  { name: 'Ajax / API', level: 80 },
-  { name: 'Jquery', level: 80 },
-  { name: 'Angular Js / Vue.js', level: 80 },
-  { name: 'SQL', level: 85 },
-  { name: 'Photoshop', level: 90 },
+  { name: 'HTML / CSS', level: 'حرفه‌ای', percent: 95 },
+  { name: 'JavaScript (ES6+)', level: 'حرفه‌ای', percent: 90 },
+  { name: 'Bootstrap / Tailwind', level: 'حرفه‌ای', percent: 90 },
+  { name: 'Vue.js / Angular', level: 'حرفه‌ای', percent: 88 },
+  { name: 'Ajax / REST API', level: 'مسلط', percent: 82 },
+  { name: 'SQL', level: 'مسلط', percent: 80 },
+  { name: 'Jquery', level: 'مسلط', percent: 78 },
+  { name: 'Photoshop', level: 'متوسط', percent: 70 },
 ];
 
 const extraSkills = [

@@ -13,11 +13,52 @@ class AdminProjectTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_public_can_fetch_projects_list(): void
+    public function test_public_api_projects_endpoint_is_disabled(): void
     {
-        Project::factory()->count(3)->create();
+        Project::factory()->count(2)->create();
 
         $response = $this->getJson('/api/projects');
+
+        $response->assertStatus(404);
+    }
+
+    public function test_temporary_setup_route_is_removed(): void
+    {
+        $response = $this->get('/setup-artisan-migrate-secret-9821');
+
+        $response->assertStatus(200)
+            ->assertDontSee('[SUCCESS]')
+            ->assertDontSee('iliya1234');
+    }
+
+    public function test_home_page_embeds_initial_projects(): void
+    {
+        $project = Project::factory()->create([
+            'title' => 'پروژه تزریق‌شده صفحه اصلی',
+        ]);
+
+        $response = $this->get('/');
+
+        $response->assertStatus(200)
+            ->assertSee('window.__INITIAL_PROJECTS__', false)
+            ->assertSee($project->title, false);
+    }
+
+    public function test_guest_cannot_fetch_admin_projects_list(): void
+    {
+        Project::factory()->count(2)->create();
+
+        $response = $this->getJson('/api/admin/projects');
+
+        $response->assertStatus(401);
+    }
+
+    public function test_admin_can_fetch_projects_list(): void
+    {
+        $admin = User::factory()->create();
+        Project::factory()->count(3)->create();
+
+        $response = $this->actingAs($admin)->getJson('/api/admin/projects');
 
         $response->assertStatus(200)
             ->assertJsonCount(3, 'data');

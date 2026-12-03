@@ -12,7 +12,7 @@
         <meta name="keywords" content="ایلیا پورزنجانی, Iliya Pourzanjani, توسعه دهنده فرانت اند, Frontend Developer, Vue.js, Tailwind CSS, پورتفولیو, رزومه برنامه نویس">
         <meta name="author" content="Iliya Pourzanjani">
         <meta name="robots" content="index, follow">
-        <meta name="theme-color" content="#080B11">
+        <meta name="theme-color" content="#05070D">
 
         <!-- Open Graph / Facebook / Telegram / WhatsApp -->
         <meta property="og:type" content="website">
@@ -30,7 +30,7 @@
         <meta name="twitter:image" content="https://iliyapourzanjani.ir/images/iliya.jpg">
 
         <!-- Favicon -->
-        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%23080B11'/><text x='50%' y='68%' font-size='60' text-anchor='middle' fill='%23f97316' font-family='sans-serif' font-weight='900'>i</text></svg>">
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%2305070D'/><text x='50%' y='68%' font-size='60' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-weight='900'>i</text></svg>">
 
         <!-- Google Fonts Preconnect (Plus Jakarta Sans & Vazirmatn) -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,10 @@
         <!-- Scripts and Stylesheets -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="antialiased min-h-screen bg-[#080B11] text-slate-100">
+    <body class="antialiased min-h-screen bg-[#05070D] text-slate-100">
+        <script>
+            window.__INITIAL_PROJECTS__ = {{ \Illuminate\Support\Js::from($projects ?? []) }};
+        </script>
         <div id="app"></div>
     </body>
 </html>

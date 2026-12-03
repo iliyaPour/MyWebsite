@@ -60,8 +60,10 @@ class ProjectController extends Controller
                 'errors' => $ve->errors(),
             ], 422);
         } catch (\Throwable $e) {
+            Log::error('Project image upload error: '.$e->getMessage());
+
             return response()->json([
-                'message' => 'خطا در بارگذاری تصویر: '.$e->getMessage(),
+                'message' => 'خطا در بارگذاری تصویر. لطفاً دوباره تلاش کنید.',
             ], 500);
         }
     }
@@ -140,7 +142,7 @@ class ProjectController extends Controller
             Log::error('Project store error: '.$e->getMessage());
 
             return response()->json([
-                'message' => 'خطا در ثبت پروژه: '.$e->getMessage(),
+                'message' => 'خطا در ثبت پروژه. لطفاً دوباره تلاش کنید.',
             ], 500);
         }
     }
@@ -210,7 +212,7 @@ class ProjectController extends Controller
             Log::error('Project update error: '.$e->getMessage());
 
             return response()->json([
-                'message' => 'خطا در ویرایش پروژه: '.$e->getMessage(),
+                'message' => 'خطا در ویرایش پروژه. لطفاً دوباره تلاش کنید.',
             ], 500);
         }
     }
